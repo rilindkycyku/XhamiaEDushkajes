@@ -1,0 +1,9 @@
+services:
+  xhamia-e-dushkajes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xhamia-e-dushkajes
+    restart: unless-stopped
+    ports:
+      - "3704:80"

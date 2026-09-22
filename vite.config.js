@@ -106,7 +106,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 5186,
     proxy: {
       "/api": {
         target: "http://localhost:3001", // <-- points to our Express proxy
