@@ -288,7 +288,7 @@ export default function KohetENamazitPerSot() {
             <button onClick={() => setShowCalendar(true)} className="text-left group outline-none w-fit">
               <p className="text-[8px] md:text-[9px] uppercase font-black tracking-[0.2em] text-white/40 mb-1">Data e zgjedhur</p>
               <div className="flex items-center gap-3 group">
-                <h1 className="text-2xl md:text-5xl font-black tracking-tighter group-hover:text-emerald-400 transition-colors">
+                <h1 className="text-2xl md:text-4xl font-black tracking-tighter group-hover:text-emerald-400 transition-colors">
                   {formatDatenShqip(todayData.Date)}
                 </h1>
                 <HiOutlineCalendar size={20} className="text-emerald-500 group-hover:scale-110 transition-transform md:w-[22px] md:h-[22px]" />

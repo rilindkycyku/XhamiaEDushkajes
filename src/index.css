@@ -34,8 +34,32 @@
   --color-gold-950: #451a03;
 }
 
+/* Madhësitë e tekstit në ekrane të mëdha: vetëm teksti zvogëlohet, padding-u dhe hapësirat jo.
+   Tailwind v4 i lexon klasat text-* nga këto variabla, kështu që i mbishkruajmë këtu.
+   Titujt e mëdhenj ulen më shumë (~25-30%), teksti i zakonshëm pak (~6%) që të mbetet i lexueshëm.
+   Celulari/tableti mbeten me madhësitë standarde; (ekrani TV tani është te MosqueScreenTV). */
+@media (min-width: 1024px) {
+  :root {
+    --text-sm: 0.8125rem;   /* 14 → 13px */
+    --text-base: 0.9375rem; /* 16 → 15px */
+    --text-lg: 1.0625rem;   /* 18 → 17px */
+    --text-xl: 1.125rem;    /* 20 → 18px */
+    --text-2xl: 1.3125rem;  /* 24 → 21px */
+    --text-3xl: 1.5rem;     /* 30 → 24px */
+    --text-4xl: 1.875rem;   /* 36 → 30px */
+    --text-5xl: 2.25rem;    /* 48 → 36px */
+    --text-6xl: 2.75rem;    /* 60 → 44px */
+    --text-7xl: 3.25rem;    /* 72 → 52px */
+    --text-8xl: 4rem;       /* 96 → 64px */
+  }
+}
+
 /* Global font */
 html {
+  /* Faqja nuk duhet të lëvizë kurrë anash. Te html duhet "hidden": shfletuesi e kalon te dritarja
+     (viewport) dhe e ndalon lëvizjen edhe nga elementet fixed; "clip" këtu trajtohet si "auto".
+     Header-i sticky punon, sepse dritarja mbetet ajo që bën scroll. */
+  overflow-x: hidden;
   font-family: "Quicksand", ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
   font-synthesis: none;
@@ -45,6 +69,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   @apply bg-[#f8fafc] text-slate-950 antialiased;
   position: relative;
   text-rendering: optimizeLegibility; /* Improved from optimizeSpeed for better visual quality */
@@ -63,79 +88,6 @@ body::before {
   z-index: 9999;
   pointer-events: none;
 }
-
-/* Disable noise on TV for stability */
-body:has(.tv-container)::before {
-  display: none;
-}
-
-/* ── TV Display — static global styles (moved from inline JSX <style>) ── */
-
-/* Hide scrollbars on TV */
-body:has(.tv-container) ::-webkit-scrollbar { display: none; }
-body:has(.tv-container) * { scrollbar-width: none; }
-
-/* Slide-up animation for content cycling - GPU Accelerated */
-@keyframes slide-up {
-  from { transform: translate3d(0, 15px, 0); opacity: 0; }
-  to   { transform: translate3d(0, 0, 0);    opacity: 1; }
-}
-.animate-slide-up {
-  animation: slide-up 0.4s ease-out forwards;
-  will-change: transform, opacity;
-}
-
-/* Ambient background glow blobs */
-.bg-glow {
-  border-radius: 50%;
-  width: 60%;
-  height: 60%;
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.15;
-  transform: translateZ(0);
-  will-change: opacity;
-}
-
-/* GPU-accelerated layers for smooth TV rendering */
-.tv-container {
-  -webkit-font-smoothing: antialiased;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  /* Burn-in protection: slowly drifts ±2px with no JS re-renders */
-  animation: tv-pixel-shift 120s ease-in-out infinite alternate;
-}
-@keyframes tv-pixel-shift {
-  0%   { margin-left: 0px;  margin-top: 0px; }
-  25%  { margin-left: 2px;  margin-top: -1px; }
-  50%  { margin-left: -1px; margin-top: 2px; }
-  75%  { margin-left: 1px;  margin-top: -2px; }
-  100% { margin-left: -2px; margin-top: 1px; }
-}
-.next-prayer-box,
-.activity-box,
-.prayer-grid {
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-  contain: layout style; /* Massive CPU saving: isolates component updates */
-}
-
-/* Night-dimming overlay */
-.dimmed-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  background: black;
-  transition: opacity 2s ease;
-  z-index: 9999;
-}
-
-/* Drop-shadow utility */
-.shadow-premium {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
 
 ::selection {
   @apply bg-emerald-100 text-emerald-900;
@@ -175,7 +127,7 @@ body:has(.tv-container) * { scrollbar-width: none; }
 }
 
 :root {
-  --container-max: 1200px;
+  --container-max: 1400px;
 }
 
 .container { 

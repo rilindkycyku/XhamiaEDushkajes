@@ -50,7 +50,7 @@ export default function DhuroPerXhamin() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="container py-8 sm:py-12 md:py-16 space-y-12 sm:space-y-20 md:space-y-32 mx-auto"
+      className="container py-8 sm:py-12 md:py-16 space-y-12 sm:space-y-20 md:space-y-20 mx-auto"
     >
       <SEO
         title="Ofroni Ndihmën Tuaj"
@@ -61,11 +61,11 @@ export default function DhuroPerXhamin() {
         <motion.div variants={itemVariants} className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-gold-50 text-gold-700 text-[10px] md:text-xs font-black uppercase tracking-[0.2em] mb-2 sm:mb-4 border border-gold-100 shadow-sm">
           <HiSparkles className="text-gold-500 animate-pulse" /> Bëhu pjesë e mirësisë
         </motion.div>
-        <motion.h1 variants={itemVariants} className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-slate-950 leading-[1.05] tracking-tighter">
+        <motion.h1 variants={itemVariants} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-950 leading-[1.05] tracking-tighter">
           Dhuroni për <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-500 to-gold-700">Xhaminë Tonë</span>
         </motion.h1>
-        <motion.p variants={itemVariants} className="text-base sm:text-lg md:text-2xl text-slate-500 leading-relaxed font-medium">
+        <motion.p variants={itemVariants} className="text-base sm:text-lg md:text-xl text-slate-500 leading-relaxed font-medium">
           {teDhenat.pershkrimiDhuro}
         </motion.p>
       </section>
@@ -94,13 +94,13 @@ export default function DhuroPerXhamin() {
         ))}
       </motion.div>
 
-      <motion.section variants={itemVariants} className="bg-slate-900 rounded-3xl sm:rounded-[3rem] md:rounded-[4rem] px-4 py-8 sm:px-6 sm:py-12 md:px-8 md:py-16 relative overflow-hidden shadow-2xl border border-slate-800">
+      <motion.section variants={itemVariants} className="bg-slate-900 rounded-3xl sm:rounded-[3rem] md:rounded-[3rem] px-4 py-8 sm:px-6 sm:py-12 md:px-8 md:py-16 relative overflow-hidden shadow-2xl border border-slate-800">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 max-w-5xl mx-auto">
-          <div className="text-center mb-8 sm:mb-12 md:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white mb-3 sm:mb-6">Mënyrat e Donacionit</h2>
+          <div className="text-center mb-8 sm:mb-12 md:mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-3 sm:mb-6">Mënyrat e Donacionit</h2>
             <p className="text-sm sm:text-base md:text-xl text-slate-400 font-medium max-w-2xl mx-auto leading-relaxed">
               Këto janë llogaritë tona të sigurta për transferime bankare ose donacione direkte dixhitale.
             </p>
@@ -198,13 +198,13 @@ export default function DhuroPerXhamin() {
 
       <motion.section variants={itemVariants} className="group relative">
         <div className="absolute inset-0 bg-gold-500/5 rounded-3xl sm:rounded-[4.5rem] rotate-1 group-hover:rotate-0 transition-standard" />
-        <div className="bg-white rounded-3xl sm:rounded-[4rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] overflow-hidden border border-slate-100 relative">
-          <div className="p-5 sm:p-10 md:p-20">
+        <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] overflow-hidden border border-slate-100 relative">
+          <div className="p-5 sm:p-10 md:p-12">
             <div className="max-w-2xl mb-8 sm:mb-16">
               <div className="inline-flex items-center gap-2 text-emerald-700 font-black text-[10px] sm:text-xs uppercase tracking-[0.2em] mb-3 sm:mb-4 bg-emerald-50 px-3 sm:px-4 py-1.5 rounded-full border border-emerald-100">
                 <HiSparkles /> {site.ramazan?.active ? "Ramazani" : "100%"} Transparencë
               </div>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 mb-4 sm:mb-8 tracking-tighter">Transparenca Financiare</h2>
+              <h2 className="text-2xl sm:text-4xl md:text-4xl font-black text-slate-950 mb-4 sm:mb-8 tracking-tighter">Transparenca Financiare</h2>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-medium leading-relaxed">
                 Çdo kontribut i juaj është i shenjtë. Ne sigurohemi që çdo cent të shkojë në destinacionin e duhur me transparencë të plotë.
               </p>

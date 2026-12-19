@@ -96,7 +96,7 @@ export default function EsmaulHusna() {
           <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4 sm:mb-5">
             Esmaul Husna
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black mb-3 sm:mb-4 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3 sm:mb-4 tracking-tight">
             99 Emrat e Allahut
           </h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8">

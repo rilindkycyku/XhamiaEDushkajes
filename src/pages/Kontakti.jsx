@@ -86,7 +86,7 @@ export default function Kontakti() {
                 >
                   <HiSparkles className="text-emerald-500 animate-pulse" /> Flisni me ne
                 </motion.div>
-                <h1 className="text-4xl md:text-7xl font-black mb-6 md:mb-8 leading-[1.1] tracking-tighter">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 md:mb-8 leading-[1.1] tracking-tighter">
                   Na <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">kontaktoni</span>
                 </h1>
                 <p className="text-lg md:text-xl text-slate-500 font-medium leading-relaxed">
@@ -120,7 +120,7 @@ export default function Kontakti() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="bg-white p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.06)] border border-slate-100 relative group"
+              className="bg-white p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.06)] border border-slate-100 relative group"
             >
               <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-500 opacity-60 rounded-t-full" />
 

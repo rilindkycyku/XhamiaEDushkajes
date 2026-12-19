@@ -2,15 +2,39 @@
 import siteConfig from "../data/site.json";
 import useConsentAccepted from "../hooks/useConsentAccepted";
 import { BiCookie } from "react-icons/bi";
+import { useEffect, useRef, useState } from "react";
 
 export default function FacebookEmbed() {
   const consentAccepted = useConsentAccepted();
   const faqja = siteConfig.socials?.facebook?.trim();
+
+  // Plugin-i i Facebook-ut vizaton me gjerësinë e dhënë në URL (180–500px) dhe nuk përshtatet vetë.
+  // Me 500 fiks, në celular përmbajtja pritej djathtas dhe lëvizte anash brenda kutisë,
+  // prandaj matim kutinë dhe i japim gjerësinë e saj të vërtetë.
+  const kutiaRef = useRef(null);
+  const [masa, setMasa] = useState(null);
+
+  useEffect(() => {
+    const el = kutiaRef.current;
+    if (!el) return;
+    const mat = () => {
+      const w = Math.max(180, Math.min(500, Math.floor(el.clientWidth / 10) * 10));
+      const h = Math.floor(el.clientHeight);
+      setMasa((m) => (m && m.w === w && m.h === h ? m : { w, h }));
+    };
+    mat();
+    const ro = new ResizeObserver(mat);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   if (!faqja) return null;
 
-  const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
-    faqja
-  )}&tabs=timeline&width=500&height=800&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId`;
+  const src = masa
+    ? `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
+        faqja
+      )}&tabs=timeline&width=${masa.w}&height=${masa.h}&small_header=${masa.w < 340}&adapt_container_width=true&hide_cover=false&show_facepile=false&appId`
+    : null;
 
   const acceptCookies = () => {
     const value = { accepted: true, date: new Date().toISOString() };
@@ -21,7 +45,7 @@ export default function FacebookEmbed() {
   return (
     <div className="mt-4 w-full">
       <div className="flex justify-center">
-        <div className="relative w-full max-w-[500px] min-h-[500px] h-[620px] sm:h-[800px] rounded-2xl md:rounded-[2rem] overflow-hidden bg-white shadow-xl">
+        <div ref={kutiaRef} className="relative w-full max-w-[500px] min-h-[500px] h-[620px] sm:h-[800px] rounded-2xl md:rounded-[2rem] overflow-hidden bg-white shadow-xl">
           
           {!consentAccepted ? (
             <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-slate-50 border border-slate-200/60 z-10">
@@ -39,12 +63,13 @@ export default function FacebookEmbed() {
                 Prano dhe Shiko
               </button>
             </div>
-          ) : (
+          ) : src && (
             <iframe
+              key={src}
               title="Faqja në Facebook"
               src={src}
               className="absolute inset-0 w-full h-full border-0"
-              scrolling="yes"
+              scrolling="no"
               allowFullScreen
               allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               loading="lazy"

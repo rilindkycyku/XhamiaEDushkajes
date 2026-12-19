@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { HiCalculator, HiArrowTopRightOnSquare } from 'react-icons/hi2';
+import { HiCalculator, HiArrowTopRightOnSquare, HiChevronDown } from 'react-icons/hi2';
 
 // Nisab thresholds per Islamic jurisprudence: 85g of gold or 595g of silver.
 const NISAB_GOLD_GRAMS = 85;
@@ -22,6 +22,8 @@ export default function ZekatCalculator() {
   const [wealth, setWealth] = useState('');
   const [fitrPerPerson, setFitrPerPerson] = useState('');
   const [household, setHousehold] = useState('');
+  // Mbyllur si parazgjedhje: përdoret rrallë dhe përndryshe e zgjat shumë kolonën anësore.
+  const [hapur, setHapur] = useState(false);
 
   const goldPriceNum = parseNumber(goldPrice);
   const silverPriceNum = parseNumber(silverPrice);
@@ -53,7 +55,13 @@ export default function ZekatCalculator() {
       className="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden"
     >
       {/* Dark Header — same style as PrayerTimes / EsmaulHusnaWidget */}
-      <div className="bg-slate-900 p-4 sm:p-5 text-white relative overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setHapur((h) => !h)}
+        aria-expanded={hapur}
+        aria-controls="zekat-trupi"
+        className="w-full text-left bg-slate-900 p-4 sm:p-5 text-white relative overflow-hidden hover:bg-slate-800 transition-colors"
+      >
         <div className="absolute -top-8 -right-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
         <div className="flex items-center gap-3 relative z-10">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center shrink-0">
@@ -65,10 +73,15 @@ export default function ZekatCalculator() {
             </p>
             <p className="font-bold text-base leading-tight">Kalkulatori i Zekatit</p>
           </div>
+          <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+            {hapur ? "Mbyll" : "Llogarit"}
+            <HiChevronDown className={`text-base transition-transform duration-300 ${hapur ? "rotate-180" : ""}`} />
+          </span>
         </div>
-      </div>
+      </button>
 
-      <div className="p-4 sm:p-5 space-y-5 sm:space-y-6">
+      {hapur && (
+      <div id="zekat-trupi" className="p-4 sm:p-5 space-y-5 sm:space-y-6">
         <p className="text-slate-500 text-xs leading-relaxed">
           Ky kalkulim është vetëm orientues. Për raste specifike, konsultohuni me një dijetar fetar.
         </p>
@@ -202,6 +215,7 @@ export default function ZekatCalculator() {
           </div>
         </div>
       </div>
+      )}
     </motion.div>
   );
 }
