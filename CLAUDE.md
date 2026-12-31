@@ -79,7 +79,9 @@ Routes, all lazy: `/`, `/rrethxhamis`, `/aktivitetejavore`, `/kohetenamazitperso
 Mosque name, imam, address, social links, the welcome text, the Ramadan block and its messages are
 all in `site.json`, read as `siteConfig`. Weekly activities and donation details are their own
 files. Prayer times are a bundled calendar (`vaktet-e-namazit.json`), one row per day with `H:mm`
-strings — **data, not a calculation**, authored elsewhere and shipped.
+strings — **data, not a calculation**, authored elsewhere and shipped. The rows have no year, so
+`vaktet-e-namazit-2026.json` covers dates up to 31 December 2026 and `lib/vaktet.js` (`vaktiPer`)
+picks by the year of the date. Read rows only through it.
 
 Changing text on the site should almost always be a JSON edit. If you find yourself typing Albanian
 copy into a component, check whether it belongs in `site.json` first.

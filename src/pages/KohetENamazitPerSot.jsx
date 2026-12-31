@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
-import vaktet from "../data/vaktet-e-namazit.json";
+import { vaktiPer } from "../lib/vaktet";
 import site from "../data/site.json";
 import { motion, AnimatePresence } from "framer-motion";
 import SEO from "../components/SEO";
@@ -80,13 +80,7 @@ export default function KohetENamazitPerSot() {
   }, []);
 
   useEffect(() => {
-    const dNum = selectedDate.getDate();
-    const mShort = selectedDate.toLocaleString("en", { month: "short" });
-    const row = vaktet.find(v => {
-      const [vD, vM] = v.Date.split("-");
-      return parseInt(vD, 10) === dNum && vM === mShort;
-    });
-    setTodayData(row || vaktet[0]);
+    setTodayData(vaktiPer(selectedDate));
   }, [selectedDate]);
 
   const neMinuta = (ora) => {
@@ -185,8 +179,7 @@ export default function KohetENamazitPerSot() {
     let nextIdx = moments.findIndex((m) => neMinuta(m.kohe) > minTani);
 
     if (nextIdx === -1) {
-      const v_idx = vaktet.findIndex(v => v.Date === todayData.Date);
-      const neser = vaktet[v_idx + 1] ?? vaktet[0];
+      const neser = vaktiPer(tani, 1);
       setInfoTani({
         tani: moments[moments.length - 1],
         ardhshëm: { id: "Sabahu", label: "Sabahu", kohe: neser.Sabahu },

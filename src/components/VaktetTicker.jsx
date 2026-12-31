@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import siteConfig from '../data/site.json';
-import vaktet from '../data/vaktet-e-namazit.json';
+import { vaktiPer } from '../lib/vaktet';
 import { HiMoon, HiSparkles, HiCalendar } from 'react-icons/hi2';
 import { HiOutlineSun } from 'react-icons/hi';
 
@@ -70,15 +70,7 @@ export default function VaktetTicker() {
     const trackRef = useRef(null);
 
     useEffect(() => {
-        if (!vaktet?.length) return;
-        const sot = new Date();
-        const dite = sot.getDate();
-        const muajiSot = sot.toLocaleString('en', { month: 'short' });
-        const rreshti = vaktet.find((v) => {
-            const [d, m] = v.Date.split('-');
-            return Number(d) === dite && m === muajiSot;
-        }) ?? vaktet[0];
-        setVaktiSot(rreshti);
+        setVaktiSot(vaktiPer(new Date()));
     }, []);
 
     const dataSot = useMemo(() => {

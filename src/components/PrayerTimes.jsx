@@ -1,6 +1,6 @@
 // components/PrayerTimes.jsx
 import { useEffect, useState, useCallback, useMemo } from "react";
-import vaktet from "../data/vaktet-e-namazit.json";
+import { vaktiPer } from "../lib/vaktet";
 import site from "../data/site.json";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineShare, HiCheckCircle } from "react-icons/hi2";
@@ -12,15 +12,7 @@ export default function PrayerTimes() {
   const [infoTani, setInfoTani] = useState(null);
 
   useEffect(() => {
-    if (!Array.isArray(vaktet) || vaktet.length === 0) return;
-    const sot = new Date();
-    const dite = sot.getDate();
-    const muajiSot = sot.toLocaleString("en", { month: "short" });
-    const rreshti = vaktet.find((v) => {
-      const [d, m] = v.Date.split("-");
-      return Number(d) === dite && m === muajiSot;
-    }) ?? vaktet[0];
-    setVaktiSot(rreshti);
+    setVaktiSot(vaktiPer(new Date()));
   }, []);
 
   const neMinuta = (ora) => {
@@ -116,8 +108,7 @@ export default function PrayerTimes() {
 
     // Case: End of Day (After last moment, usually Jacia Xhemat) -> Next is Tomorrow Sabahu
     if (nextIdx === -1) {
-      const idxSot = vaktet.findIndex((v) => v.Date === vaktiSot.Date);
-      const neser = vaktet[idxSot + 1] ?? vaktet[0];
+      const neser = vaktiPer(tani, 1);
       const nextSabahu = neser.Sabahu;
       const lastMoment = moments[moments.length - 1]; // usually Jacia or Jacia Xhemat
 
@@ -132,9 +123,8 @@ export default function PrayerTimes() {
 
     // Case: Start of Day (Before Imsaku) -> Current is Last Night's Jacia
     if (nextIdx === 0) {
-      const idxSot = vaktet.findIndex((v) => v.Date === vaktiSot.Date);
       // Get yesterday's data to find Jacia time
-      const dje = idxSot > 0 ? vaktet[idxSot - 1] : vaktet[vaktet.length - 1];
+      const dje = vaktiPer(tani, -1);
       const djeJacia = dje.Jacia;
       const nextMoment = moments[0]; // Imsaku
 
